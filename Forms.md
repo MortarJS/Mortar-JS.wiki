@@ -41,9 +41,10 @@ bindResource: function() {
 With this, any changes by our form input is automatically grabbed by the `Form`, sent to the `FormStore`, and then emitted back to our component.  By listening to changes on the `FormStore` we can grab any alterations and save them to state to make sure our data in the component is always reflecting what's in the store. 
 
 ### Validation
-Validation can be handled in two ways.  First, you can rely on the default HTML validations on input fields (e.g. `required`, `min`, `max`, `type`).  The MortarJS `Form` and `FormStore` will use these properties to validate on the inputs, and report errors back to the user.  We have also baked in `FormStore.isFormValid(<formKey>)` for ensuring all form fields are valid.
+Validation can be handled in two ways.  First, you can rely on the default HTML validations on input fields (e.g. `required`, `min`, `max`, `type`).  The MortarJS `Form` and `FormStore` will use these properties to validate on the inputs and report errors back to the user.  We have also baked in `FormStore.isFormValid(<formKey>)` for ensuring all form fields are valid.
 
-However, this is not the most ideal way of doing things.  With the usage of the `formKey` property, our forms can be chopped up across different views and columns, which might make data validation difficult.  So, we've forked the great [js-schema](https://github.com/fuzz-productions/js-schema) library to leverage schemas into form validation.  Now, we can describe the way we would like the data to look, push that schema into the form, and the form will validate all fields against that form.  This allows validation across unmounted components, which allows us to (for example) disable the save button if a required field is null, which wasn't possible with just HTML validation.
+However, this is not the most ideal way of doing things.  With the usage of the `formKey` property, our forms can be chopped up across different views and columns, which might make data validation difficult.  So, we've forked the great [js-schema](https://github.com/fuzz-productions/js-schema) library to leverage schemas into form validation.  Now, we can describe the way we would like the data to look, push that schema into the form, and the form will validate all fields against that form.  This allows validation across unmounted components, which enables us to (for example) disable the save button if a required field is null, which wasn't possible with just HTML validation.
+
 ``` javascript
 var schema = require('js-schema');
 var UserSchema = schema({
