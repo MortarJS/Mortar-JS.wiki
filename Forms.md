@@ -1,14 +1,14 @@
 # Building Forms
-Mortar aims to make displaying, manipulating, and saving data simple and clean.  The resources we give you to simplify this flow are as follow.
+Mortar aims to make displaying, manipulating, and saving data simple and clean.  The resources we give you to simplify this flow are as follows:
 
-1. The Form Bricks that are made to display data beautifully, and allow for immediate manipulation of form data.
-2. The FormStore and ForActions which handle receiving updates to form data, saving it to the store (by form key) and returing that data to the page.
-3. Resource Actions to send commands to your api to save the resource.
+1. The Form Bricks display data beautifully, and allow for immediate manipulation of form data.
+2. The FormStore and FormActions handle receiving updates to form data, saving them to the store (by form key) and returning that data to the page.
+3. Resource Actions send commands to your api to save the resource.
 
 All form bricks can be used outside of the `Form` brick, but `Form` does a lot of heavy lifting for you.  For example:
 ``` javascript
 // Before the component
-var MortarJS = require('../my-app').MortarJS; //Wherever you bootsraped Mortar
+var MortarJS = require('../my-app').MortarJS; //Wherever you bootstrapped Mortar
 var FormStore = MortarJS.Stores.FormStore;
 
 // In our component
@@ -38,7 +38,7 @@ bindResource: function() {
 </Br.Form>
 ```
 
-With this, any changes from our form input is automatically grabbed but the `Form`, sent to the `FormStore`, and then emitted back to our component.  By listening to changes on the `FormStore` we can grab any alterations, and save them to state to make sure our data in the component is always reflecting what's in the store. 
+With this, any changes by our form input is automatically grabbed by the `Form`, sent to the `FormStore`, and then emitted back to our component.  By listening to changes on the `FormStore` we can grab any alterations and save them to state to make sure our data in the component is always reflecting what's in the store. 
 
 ### Validation
 Validation can be handled in two ways.  First, you can rely on the default HTML validations on input fields (e.g. `required`, `min`, `max`, `type`).  The MortarJS `Form` and `FormStore` will use these properties to validate on the inputs, and report errors back to the user.  We have also baked in `FormStore.isFormValid(<formKey>)` for ensuring all form fields are valid.
