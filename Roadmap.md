@@ -9,6 +9,6 @@ Below is the roadmap of priorities that we have and are actively working toward.
   * Because of time constraints and challenges presented by trying to upgrade React Router, we held off on 0.13.x, but are nearly ready to upgrade to 0.14.x
 2. Improve [documentation](http://documentation.mortarjs.io) and add Developer Resources to the [playground](http://playground.mortarjs.io)
 3. Release internal Mortar tooling
-  * We have a numebr of tools that we're using internally to speed up development time for Mortar sites.  
+  * We have a number of tools that we're using internally to speed up development time for Mortar sites.  
   * This includes projects like a code / page generator and forks for alternate API support.
   * Mainly, the code needs to be cleaned up and generalized for public use before release.
