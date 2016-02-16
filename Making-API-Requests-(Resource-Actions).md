@@ -42,7 +42,7 @@ var AppDispatcher = Mortar.Dispatcher;
  * @type {Array}
  * @private
  */
-// Store for student table data
+// Store for user data
 var _users = [];
 
 /**
